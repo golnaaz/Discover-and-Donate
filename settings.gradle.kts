@@ -24,4 +24,8 @@ dependencyResolutionManagement {
 
 rootProject.name = "Discover and Donate"
 include(":app")
- 
+include(":core:domain")
+include(":core:data")
+include(":core:designsystem")
+include(":feature:discover")
+include(":feature:donation")
