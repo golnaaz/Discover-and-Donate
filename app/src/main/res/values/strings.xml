@@ -1,3 +1,5 @@
 <resources>
     <string name="app_name">Discover and Donate</string>
+    <string name="raised_of_goal">€%1$,d of €%2$,d</string>
+    <string name="percent">%1$d%%</string>
 </resources>

@@ -19,14 +19,14 @@ internal val initialCatalog = CatalogDto(
         CampaignDto(
             "campaign_1", "Meals for Families",
             "Help families affected by flooding.",
-            "https://example.com/families.jpg",
+            "img_campaign_families",
             "emergency", raisedAmount = 650, goalAmount = 1000, isActive = true
         ),
         CampaignDto(
             id = "campaign_2",
             title = "Breakfast at School",
             description = "Provide nutritious meals to children.",
-            imageUrl = "https://example.com/school.jpg",
+            imageUrl = "img_campaign_school",
             raisedAmount = 400,
             goalAmount = 1000,
             isActive = true,
@@ -35,7 +35,7 @@ internal val initialCatalog = CatalogDto(
         CampaignDto(
             "campaign_3", "Local Food Baskets",
             "Support local communities with food baskets.",
-            "https://example.com/community.jpg",
+            "img_campaign_community",
             "community", raisedAmount = 800, goalAmount = 1000, isActive = false
         ),
     ),
