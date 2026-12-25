@@ -6,7 +6,11 @@ A simplified campaign discovery and donation feature built for the ShareTheMeal 
 
 ## Demo
 
-[▶ Watch demo](docs/screenshots/main_flow.mp4)
+
+
+https://github.com/user-attachments/assets/937664ff-e746-40cb-9df7-5ce6015b668f
+
+
 
 | Discover | Donation | Success |
 |---|---|---|
