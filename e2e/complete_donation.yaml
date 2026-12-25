@@ -1,0 +1,42 @@
+appId: com.golnaz.discoverdonate
+---
+- launchApp
+- repeat:
+    times: 4
+    commands:
+      - tapOn:
+          text: "Retry"
+          optional: true
+- extendedWaitUntil:
+    visible: "Meals for Families"
+    timeout: 10000
+
+# Navigate to donation screen
+- tapOn: "Meals for Families"
+- assertVisible: "Campaign details"
+- assertVisible: "Choose an amount"
+- assertVisible: "€5"
+- assertVisible: "€10"
+- assertVisible: "€20"
+- assertVisible: "Donate €10"
+
+# Select a different amount and verify button updates
+- tapOn: "€20"
+- assertVisible: "Donate €20"
+
+# Complete the donation — retry up to 4 times if API call fails
+- repeat:
+    times: 4
+    commands:
+      - tapOn:
+          text: "Donate €20"
+          optional: true
+- extendedWaitUntil:
+    visible: "Thank you!"
+    timeout: 15000
+- assertVisible: "Campaign progress"
+- assertVisible: "Back to campaigns"
+
+# Return to discover
+- tapOn: "Back to campaigns"
+- assertVisible: "Discover"

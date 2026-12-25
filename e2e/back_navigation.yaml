@@ -1,0 +1,36 @@
+appId: com.golnaz.discoverdonate
+---
+- launchApp
+- repeat:
+    times: 4
+    commands:
+      - tapOn:
+          text: "Retry"
+          optional: true
+- extendedWaitUntil:
+    visible: "Breakfast at School"
+    timeout: 10000
+
+# Open a campaign from the section list
+- tapOn: "Breakfast at School"
+- assertVisible: "Campaign details"
+
+# Navigate back via top bar back button
+- back
+- scrollUntilVisible:
+    element:
+      text: "Discover"
+    direction: UP
+- assertVisible: "Discover"
+
+# Open another campaign from the hero card
+- tapOn: "Meals for Families"
+- assertVisible: "Campaign details"
+
+# Navigate back via system back gesture
+- back
+- scrollUntilVisible:
+    element:
+      text: "Discover"
+    direction: UP
+- assertVisible: "Discover"
