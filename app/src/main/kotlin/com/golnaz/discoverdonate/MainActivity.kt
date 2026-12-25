@@ -6,10 +6,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
 import androidx.navigation.compose.rememberNavController
 import com.golnaz.discoverdonate.core.designsystem.theme.DiscoverDonateTheme
 import com.golnaz.discoverdonate.navigation.AppNavGraph
@@ -23,9 +20,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge(statusBarStyle = lightBars, navigationBarStyle = lightBars)
         setContent {
             DiscoverDonateTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { _ ->
-                    App()
-                }
+                App()
             }
         }
     }

@@ -20,7 +20,10 @@ internal val initialCatalog = CatalogDto(
             "campaign_1", "Meals for Families",
             "Help families affected by flooding.",
             "img_campaign_families",
-            "emergency", raisedAmount = 650, goalAmount = 1000, isActive = true
+            "emergency",
+            raisedAmount = 650,
+            goalAmount = 1000,
+            isActive = true
         ),
         CampaignDto(
             id = "campaign_2",
@@ -36,7 +39,10 @@ internal val initialCatalog = CatalogDto(
             "campaign_3", "Local Food Baskets",
             "Support local communities with food baskets.",
             "img_campaign_community",
-            "community", raisedAmount = 800, goalAmount = 1000, isActive = false
+            "community",
+            raisedAmount = 800,
+            goalAmount = 1000,
+            isActive = false
         ),
     ),
 )
