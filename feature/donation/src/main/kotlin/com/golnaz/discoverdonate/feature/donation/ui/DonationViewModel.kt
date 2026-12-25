@@ -50,10 +50,11 @@ internal class DonationViewModel @Inject constructor(
     }
 
     fun onDonate() {
+        val key = idempotencyKey
         viewModelScope.launch {
             isLoading.value = true
             runCatching {
-                donate(campaignId, selectedAmount.value, idempotencyKey)
+                donate(campaignId, selectedAmount.value, key)
             }.onSuccess {
                 _event.send(DonationEvent.OnSuccess(selectedAmount.value))
             }.onFailure { e ->

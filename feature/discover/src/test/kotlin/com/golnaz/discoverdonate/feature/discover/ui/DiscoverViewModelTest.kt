@@ -32,7 +32,7 @@ class DiscoverViewModelTest {
     private fun viewModel() = DiscoverViewModel(refreshCatalog, observeCatalog)
 
     @Test
-    fun `initial state is Loading`() = runTest {
+    fun `initial state is Loading`() = runTest(mainDispatcherRule.testDispatcher) {
         every { observeCatalog() } returns emptyFlow()
         coEvery { refreshCatalog() } just runs
 
@@ -43,7 +43,7 @@ class DiscoverViewModelTest {
     }
 
     @Test
-    fun `when catalog emits, state transitions to Loaded with correct data`() = runTest {
+    fun `when catalog emits, state transitions to Loaded with correct data`() = runTest(mainDispatcherRule.testDispatcher) {
         every { observeCatalog() } returns flowOf(fakeCatalog)
         coEvery { refreshCatalog() } just runs
 
@@ -61,7 +61,7 @@ class DiscoverViewModelTest {
     }
 
     @Test
-    fun `when urgentId is null, spotlight campaign becomes highlighted`() = runTest {
+    fun `when urgentId is null, spotlight campaign becomes highlighted`() = runTest(mainDispatcherRule.testDispatcher) {
         every { observeCatalog() } returns flowOf(fakeCatalog.copy(urgentId = null))
         coEvery { refreshCatalog() } just runs
 
@@ -75,7 +75,7 @@ class DiscoverViewModelTest {
     }
 
     @Test
-    fun `when both urgentId and spotlightId are null, highlighted is null`() = runTest {
+    fun `when both urgentId and spotlightId are null, highlighted is null`() = runTest(mainDispatcherRule.testDispatcher) {
         every { observeCatalog() } returns flowOf(fakeCatalog.copy(urgentId = null, spotlightId = null))
         coEvery { refreshCatalog() } just runs
 
@@ -88,7 +88,7 @@ class DiscoverViewModelTest {
     }
 
     @Test
-    fun `inactive campaigns are excluded from sections`() = runTest {
+    fun `inactive campaigns are excluded from sections`() = runTest(mainDispatcherRule.testDispatcher) {
         every { observeCatalog() } returns flowOf(
             fakeCatalog.copy(
                 campaigns = fakeCatalog.campaigns + Campaign(
@@ -115,7 +115,7 @@ class DiscoverViewModelTest {
     }
 
     @Test
-    fun `inactive urgent campaign falls back to spotlight`() = runTest {
+    fun `inactive urgent campaign falls back to spotlight`() = runTest(mainDispatcherRule.testDispatcher) {
         every { observeCatalog() } returns flowOf(
             fakeCatalog.copy(
                 campaigns = fakeCatalog.campaigns.map {
@@ -135,7 +135,7 @@ class DiscoverViewModelTest {
     }
 
     @Test
-    fun `category with no active campaigns is hidden`() = runTest {
+    fun `category with no active campaigns is hidden`() = runTest(mainDispatcherRule.testDispatcher) {
         every { observeCatalog() } returns flowOf(
             fakeCatalog.copy(
                 categories = listOf(
@@ -166,7 +166,7 @@ class DiscoverViewModelTest {
     }
 
     @Test
-    fun `all campaigns inactive results in Empty state`() = runTest {
+    fun `all campaigns inactive results in Empty state`() = runTest(mainDispatcherRule.testDispatcher) {
         every { observeCatalog() } returns flowOf(
             fakeCatalog.copy(
                 campaigns = fakeCatalog.campaigns.map { it.copy(isActive = false) }
@@ -182,7 +182,7 @@ class DiscoverViewModelTest {
     }
 
     @Test
-    fun `when refresh fails, error event is sent`() = runTest {
+    fun `when refresh fails, error event is sent`() = runTest(mainDispatcherRule.testDispatcher) {
         every { observeCatalog() } returns emptyFlow()
         coEvery { refreshCatalog() } throws RuntimeException("Network error")
 
@@ -195,7 +195,7 @@ class DiscoverViewModelTest {
     }
 
     @Test
-    fun `when retry is called, refresh is triggered again`() = runTest {
+    fun `when retry is called, refresh is triggered again`() = runTest(mainDispatcherRule.testDispatcher) {
         every { observeCatalog() } returns emptyFlow()
         coEvery { refreshCatalog() } throws RuntimeException("fail")
 

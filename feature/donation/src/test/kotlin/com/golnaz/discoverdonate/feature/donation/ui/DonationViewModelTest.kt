@@ -13,6 +13,7 @@ import junit.framework.TestCase.assertEquals
 import junit.framework.TestCase.assertNotSame
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
 import org.junit.Rule
 import org.junit.Test
@@ -32,7 +33,7 @@ class DonationViewModelTest {
     )
 
     @Test
-    fun `initial state is Loading`() = runTest {
+    fun `initial state is Loading`() = runTest(mainDispatcherRule.testDispatcher) {
         coEvery { observeCampaign("campaign_1") } returns flowOf(null)
 
         viewModel().state.test {
@@ -42,7 +43,7 @@ class DonationViewModelTest {
     }
 
     @Test
-    fun `when campaign emits, state transitions to Loaded`() = runTest {
+    fun `when campaign emits, state transitions to Loaded`() = runTest(mainDispatcherRule.testDispatcher) {
         coEvery { observeCampaign("campaign_1") } returns flowOf(null, fakeCampaign)
 
         viewModel().state.test {
@@ -56,7 +57,7 @@ class DonationViewModelTest {
     }
 
     @Test
-    fun `onAmountSelected updates selected amount in state`() = runTest {
+    fun `onAmountSelected updates selected amount in state`() = runTest(mainDispatcherRule.testDispatcher) {
         coEvery { observeCampaign("campaign_1") } returns flowOf(fakeCampaign)
 
         val vm = viewModel()
@@ -73,7 +74,7 @@ class DonationViewModelTest {
     }
 
     @Test
-    fun `onDonate success sends OnSuccess event with donated amount`() = runTest {
+    fun `onDonate success sends OnSuccess event with donated amount`() = runTest(mainDispatcherRule.testDispatcher) {
         coEvery { observeCampaign("campaign_1") } returns flowOf(fakeCampaign)
         coEvery { donate(any(), any(), any()) } just runs
 
@@ -88,7 +89,7 @@ class DonationViewModelTest {
     }
 
     @Test
-    fun `onDonate failure sends OnError event`() = runTest {
+    fun `onDonate failure sends OnError event`() = runTest(mainDispatcherRule.testDispatcher) {
         coEvery { observeCampaign("campaign_1") } returns flowOf(fakeCampaign)
         coEvery { donate(any(), any(), any()) } throws RuntimeException("Payment failed")
 
@@ -102,7 +103,7 @@ class DonationViewModelTest {
     }
 
     @Test
-    fun `retry uses same idempotency key`() = runTest {
+    fun `retry uses same idempotency key`() = runTest(mainDispatcherRule.testDispatcher) {
         coEvery { observeCampaign("campaign_1") } returns flowOf(fakeCampaign)
         val capturedKeys = mutableListOf<String>()
         coEvery { donate(any(), any(), capture(capturedKeys)) } just runs
@@ -110,13 +111,14 @@ class DonationViewModelTest {
         val vm = viewModel()
         vm.onDonate()
         vm.onDonate()
+        advanceUntilIdle()
 
         assertEquals(2, capturedKeys.size)
         assertEquals(capturedKeys[0], capturedKeys[1])
     }
 
     @Test
-    fun `amount change generates new idempotency key`() = runTest {
+    fun `amount change generates new idempotency key`() = runTest(mainDispatcherRule.testDispatcher) {
         coEvery { observeCampaign("campaign_1") } returns flowOf(fakeCampaign)
         val capturedKeys = mutableListOf<String>()
         coEvery { donate(any(), any(), capture(capturedKeys)) } just runs
@@ -125,6 +127,7 @@ class DonationViewModelTest {
         vm.onDonate()
         vm.onAmountSelected(20)
         vm.onDonate()
+        advanceUntilIdle()
 
         assertEquals(2, capturedKeys.size)
         assertNotSame(capturedKeys[0], capturedKeys[1])

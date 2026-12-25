@@ -3,6 +3,7 @@ package com.golnaz.discoverdonate.feature.donation.ui
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import com.golnaz.discoverdonate.core.designsystem.theme.DiscoverDonateTheme
 import junit.framework.TestCase.assertEquals
 import junit.framework.TestCase.assertTrue
@@ -46,7 +47,7 @@ internal class DonationScreenTest {
 
         showDonationContent(state = loadedState(), onAmountSelected = { selectedAmount = it })
 
-        composeRule.onNodeWithText("€20").performClick()
+        composeRule.onNodeWithText("€20").performScrollTo().performClick()
 
         assertEquals(20, selectedAmount)
     }
